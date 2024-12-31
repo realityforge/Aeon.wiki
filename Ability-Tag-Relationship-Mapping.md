@@ -2,17 +2,16 @@ Abilities within GAS have properties `AbilityTagsToBlock`, `AbilityTagsToCancel`
 
 However, the implementation requires that each of these properties are exact matches. So if we have a system that contains the abilities:
 
-* `Player.Ability.Attack`
-* `Player.Ability.HitReact`
-* `Player.Ability.EquipWeapon`
-* `Player.Ability.UnequipWeapon`
-* `Player.Ability.HeavyAttack`
+* `Player.Ability.Reaction.HitReact`
+* `Player.Ability.Type.Attack`
+* `Player.Ability.Type.EquipWeapon`
+* `Player.Ability.Type.UnequipWeapon`
+* `Player.Ability.Type.HeavyAttack`
 * ...
 
-And we want the `Player.Ability.HitReact` ability to block and cancel all abilities under the `Player.Ability` parent tag, then we would need to explicitly list every ability in the `AbilityTagsToBlock` and `AbilityTagsToCancel` properties of the `Player.Ability.HitReact` ability. Then we add a new ability `Player.Ability.CastSpell` we would need to come back and alter the `Player.Ability.HitReact` ability again. The complexity of managing these inter-ability relationships gets complex, particularly when multiple developers are simultaneously creating and modifying abilities.
+And we want the `Player.Ability.Reaction.HitReact` ability to block and cancel all abilities under the `Player.Ability.Type` parent tag, then we would need to explicitly list every ability in the `AbilityTagsToBlock` and `AbilityTagsToCancel` properties of the `Player.Ability.Reaction.HitReact` ability. Then we add a new ability `Player.Ability.CastSpell` we would need to come back and alter the `Player.Ability.HitReact` ability again to add it to the `AbilityTagsToBlock` and `AbilityTagsToCancel` properties. The complexity of managing these inter-ability relationships gets complex, particularly when multiple developers are simultaneously creating and modifying abilities.
 
-An alternative solution is to extract the relationships between abilities into an external asset and manage the relationship using rule-like structures. This means you can create a rule such that ...
-
+An alternative solution is to extract the relationships between abilities into an external asset and manage the relationship using rule-like structures. This means you can create a rule for `Player.Ability.Type` ability that specifies an `ActivationBlockedTags` containing `Player.Ability.Reaction.HitReact` which would mean that the hit reaaction ability would effectively block any ability with a tag under  the `Player.Ability.Type` parent tag. This is much easier to maintain and dos not require constant updating as new abilities are added. This is the solution that was presented in Lyra by Epic Games although the concept has been evolved in several other examples and tutorials. The Lyra design has been adopted within Aeon.
 
 # References
 
