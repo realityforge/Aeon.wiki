@@ -15,6 +15,7 @@ An alternative solution is to extract the relationships between abilities into a
 
 The Lyra design has been adopted within Aeon. To implement this we needed to use a custom `AbilitySystemComponent` and override the `ApplyAbilityBlockAndCancelTags(...)` method and use a custom `GameplayAbility` parent class that overrides the `DoesAbilitySatisfyTagRequirements(...)` method. Then we need to ensure that when the custom `AbilitySystemComponent` is assigned to an actor, it is configured with a reference to the `TagRelationshipMapping` instance.
 
+It should be noted that in Lyra and the other customized GAS platforms, the `TagRelationshipMapping` does not provide a mechanism for adding to the `SourceBlockedTags`, the `SourceRequiredTags`, the `TargetBlockedTags` and the `TargetRequiredTags` for an ability. It is unclear why this is but Aeon has followed these conventions but may add them in the future if required.
 
 
 # References
