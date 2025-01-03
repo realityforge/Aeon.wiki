@@ -21,3 +21,4 @@ It should be noted that in Lyra and the other customized GAS platforms, the `Tag
 # References
 
 * [Gameplay Ability System Course - Post 7](https://forums.unrealengine.com/t/gameplay-ability-system-course-project-development-blog/1419542/#post_7) - A course by [@DevinSherry](https://dev.epicgames.com/community/api/user_profiles/tab-redirect/about?discourse_username=DevinSherry) that explains both the code required and motivations for the code.
+* [Gameplay Tag Relationships](https://www.thegames.dev/?p=96) by [Kaos Spectrum](https://www.thegames.dev/?author=2)
